@@ -14,9 +14,34 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
   description:
     "Full Stack Software Engineer building scalable software and intelligent systems.",
+  keywords: [
+    "Arjun Singh Bhadauriya",
+    "Full Stack Software Engineer",
+    "Next.js Developer",
+    "MERN Developer",
+    "AI Engineer",
+    "Bengaluru",
+  ],
+  authors: [{ name: "Arjun Singh Bhadauriya" }],
+  openGraph: {
+    title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
+    description: "Building scalable software and intelligent systems.",
+    type: "profile",
+    images: [{ url: "/arjun-singh-bhadauriya.jpg", alt: "Arjun Singh Bhadauriya" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
+    description: "Building scalable software and intelligent systems.",
+    images: ["/arjun-singh-bhadauriya.jpg"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -27,6 +52,29 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geist.variable} ${instrumentSerif.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Arjun Singh Bhadauriya",
+              jobTitle: "Full Stack Software Engineer",
+              email: "mailto:arjun22august@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Bengaluru",
+                addressCountry: "IN",
+              },
+              alumniOf: "Madhav Institute of Technology and Science",
+              sameAs: [
+                "https://github.com/22Arjun/",
+                "https://www.linkedin.com/in/arjun-singh-bhadauriya/",
+                "https://x.com/ArjunSBhadoriya",
+              ],
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

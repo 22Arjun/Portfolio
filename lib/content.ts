@@ -27,6 +27,8 @@ export const projects = [
       "A full-stack financial platform with dedicated Admin, Organization, and User portals, real-time paper trading, AI-powered market analysis, and payments.",
     impact: "Production internship project",
     stack: ["Next.js", "MERN", "RBAC", "Razorpay", "AI"],
+    proof: ["3 role-based portals", "Paper trading engine", "AI market analysis"],
+    action: "View experience",
     href: "#experience",
     accent: "lime",
   },
@@ -37,6 +39,8 @@ export const projects = [
       "A full-stack task management application with a RESTful API, secure authentication, modular routing, and efficient CRUD workflows.",
     impact: "Full-stack application",
     stack: ["Node.js", "Express", "REST API", "Authentication"],
+    proof: ["Secure authentication", "Modular REST API", "Complete CRUD flows"],
+    action: "View repository",
     href: "https://github.com/22Arjun/TodoX",
     accent: "violet",
   },
@@ -47,6 +51,8 @@ export const projects = [
       "A pixel-precise, fully responsive recreation of Razorpay's landing and checkout experience, including complex navigation and pricing layouts.",
     impact: "Responsive UI engineering",
     stack: ["HTML", "Tailwind CSS", "Responsive Design"],
+    proof: ["Pixel-precise UI", "Complex navigation", "Mobile-first layouts"],
+    action: "View repository",
     href: "https://github.com/22Arjun/Razorpay",
     accent: "orange",
   },
@@ -60,6 +66,7 @@ export const experience = [
     mode: "Remote",
     detail:
       "Currently contributing at Aalekh.ai while building practical experience across modern software and intelligent systems.",
+    highlights: ["Current role", "Modern software", "Intelligent systems"],
   },
   {
     period: "Jan 12, 2026 — May 11, 2026",
@@ -68,6 +75,7 @@ export const experience = [
     mode: "Remote",
     detail:
       "Architected and deployed a scalable multi-tenant trading platform with secure RBAC portals, paper trading, organizational trade-management tools, AI-assisted analysis, and Razorpay payments.",
+    highlights: ["Multi-tenant architecture", "RBAC", "Razorpay", "AI-assisted analysis"],
   },
 ];
 

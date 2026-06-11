@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import {
+  Activity,
   ArrowDown,
   ArrowUpRight,
   Check,
@@ -10,14 +11,16 @@ import {
   FileText,
   Github,
   Linkedin,
+  MapPin,
   Mail,
   Menu,
   Send,
-  Sparkles,
+  Zap,
   X,
 } from "lucide-react";
 import {
   motion,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -75,12 +78,28 @@ function Reveal({
 function Navigation() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#top");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = "#top";
+      for (const id of ["work", "experience", "about", "contact"]) {
+        const section = document.getElementById(id);
+        if (section && marker >= section.offsetTop) current = `#${id}`;
+      }
+      setActive(current);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -96,6 +115,8 @@ function Navigation() {
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noreferrer" : undefined}
+            data-active={!link.external && active === link.href}
+            aria-current={!link.external && active === link.href ? "page" : undefined}
           >
             {link.label}
           </a>
@@ -146,6 +167,24 @@ function Navigation() {
   );
 }
 
+function PointerGlow() {
+  const pointerX = useMotionValue(-300);
+  const pointerY = useMotionValue(-300);
+  const x = useSpring(pointerX, { stiffness: 90, damping: 25 });
+  const y = useSpring(pointerY, { stiffness: 90, damping: 25 });
+
+  useEffect(() => {
+    const move = (event: PointerEvent) => {
+      pointerX.set(event.clientX - 260);
+      pointerY.set(event.clientY - 260);
+    };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, [pointerX, pointerY]);
+
+  return <motion.div className="pointer-glow" style={{ x, y }} />;
+}
+
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 700], [0, 150]);
@@ -153,6 +192,8 @@ function Hero() {
 
   return (
     <section className="hero" id="top">
+      <div className="hero-grid" />
+      <div className="hero-beam" />
       <motion.div className="hero-orb orb-one" style={{ y }} />
       <motion.div className="hero-orb orb-two" style={{ y }} />
 
@@ -165,6 +206,45 @@ function Hero() {
         <span className="status-dot" />
         {profile.availability}
       </motion.div>
+
+      <motion.aside
+        className="hero-signal-card"
+        initial={{ opacity: 0, x: 20, rotate: 2 }}
+        animate={{ opacity: 1, x: 0, rotate: 0 }}
+        transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="signal-card-head">
+          <span>PROFILE SIGNAL / 01</span>
+          <Activity size={14} />
+        </div>
+        <div className="signal-person">
+          <div className="signal-avatar">
+            <Image src={profile.photo} alt="" fill sizes="56px" />
+            <i />
+          </div>
+          <div>
+            <strong>{profile.firstName}</strong>
+            <span>{profile.role}</span>
+          </div>
+        </div>
+        <div className="signal-card-grid">
+          <div>
+            <MapPin size={13} />
+            <span>Base</span>
+            <strong>Bengaluru</strong>
+          </div>
+          <div>
+            <Zap size={13} />
+            <span>Status</span>
+            <strong>Available</strong>
+          </div>
+        </div>
+        <div className="signal-frequency">
+          {Array.from({ length: 24 }, (_, index) => (
+            <i key={index} style={{ height: `${5 + ((index * 7) % 18)}px` }} />
+          ))}
+        </div>
+      </motion.aside>
 
       <motion.div className="hero-copy" style={{ opacity }}>
         <motion.p
@@ -181,7 +261,8 @@ function Hero() {
             animate={{ y: 0 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
-            Full stack
+            <span>Full</span>
+            <span> stack</span>
           </motion.span>
           <motion.span
             className="hero-serif"
@@ -230,6 +311,156 @@ function Hero() {
   );
 }
 
+const signalItems = [
+  { value: "02", label: "Remote internships" },
+  { value: "LIVE", label: "GitHub activity" },
+  { value: "04", label: "Engineering disciplines" },
+  { value: "2026", label: "AIML graduate" },
+];
+
+function SignalBand() {
+  const technologies = [
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "MongoDB",
+    "Artificial Intelligence",
+    "REST APIs",
+    "System Thinking",
+  ];
+
+  return (
+    <section className="signal-band" aria-label="Portfolio signals">
+      <div className="signal-metrics">
+        {signalItems.map((item) => (
+          <div key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      <div className="technology-marquee">
+        <div>
+          {[...technologies, ...technologies].map((technology, index) => (
+            <span key={`${technology}-${index}`}>
+              {technology} <i />
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectVisual({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <div className="project-interface trading-interface" aria-hidden="true">
+        <div className="interface-bar">
+          <span />
+          <span />
+          <span />
+          <p>PRD / MARKET TERMINAL</p>
+        </div>
+        <div className="trading-layout">
+          <div className="trading-sidebar">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="trading-main">
+            <div className="market-ticker">
+              <span>NIFTY 50</span>
+              <strong>+1.42%</strong>
+            </div>
+            <svg viewBox="0 0 520 180" role="presentation">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#d9ff58" stopOpacity=".24" />
+                  <stop offset="100%" stopColor="#d9ff58" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                className="chart-area"
+                d="M0 162 C52 148 65 116 112 127 S174 148 208 101 S270 36 306 72 S367 128 407 82 S464 30 520 18 L520 180 L0 180Z"
+              />
+              <path
+                className="chart-line"
+                d="M0 162 C52 148 65 116 112 127 S174 148 208 101 S270 36 306 72 S367 128 407 82 S464 30 520 18"
+              />
+            </svg>
+            <div className="trade-pills">
+              <span>Admin</span>
+              <span>Organization</span>
+              <span>User</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (index === 1) {
+    return (
+      <div className="project-interface terminal-interface" aria-hidden="true">
+        <div className="interface-bar">
+          <span />
+          <span />
+          <span />
+          <p>TODOX / API</p>
+        </div>
+        <div className="terminal-body">
+          <p><b>$</b> POST /api/tasks</p>
+          <p><em>201</em> Task created successfully</p>
+          <p><b>$</b> GET /api/tasks?status=active</p>
+          <div className="terminal-task">
+            <i />
+            <span>Ship secure authentication</span>
+            <strong>DONE</strong>
+          </div>
+          <div className="terminal-task">
+            <i />
+            <span>Design modular routes</span>
+            <strong>DONE</strong>
+          </div>
+          <div className="terminal-task muted">
+            <i />
+            <span>Keep building</span>
+            <strong>ACTIVE</strong>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="project-interface checkout-interface" aria-hidden="true">
+      <div className="interface-bar">
+        <span />
+        <span />
+        <span />
+        <p>RAZORPAY / CHECKOUT</p>
+      </div>
+      <div className="checkout-body">
+        <div className="checkout-brand">
+          <i>R</i>
+          <span>Payment session</span>
+        </div>
+        <div className="checkout-amount">
+          <span>Total amount</span>
+          <strong>₹ 4,999</strong>
+        </div>
+        <div className="checkout-fields">
+          <i />
+          <i />
+        </div>
+        <div className="checkout-button">Pay securely</div>
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   return (
     <section className="section work-section" id="work">
@@ -248,9 +479,13 @@ function Work() {
 
       <div className="project-grid">
         {projects.map((project, index) => (
-          <Reveal key={project.number} delay={index * 0.08}>
+          <Reveal
+            key={project.number}
+            delay={index * 0.08}
+            className={index === 0 ? "project-featured-wrap" : ""}
+          >
             <motion.a
-              className={`project-card accent-${project.accent}`}
+              className={`project-card accent-${project.accent} ${index === 0 ? "project-featured" : ""}`}
               href={project.href}
               target={project.href.startsWith("http") ? "_blank" : undefined}
               rel={project.href.startsWith("http") ? "noreferrer" : undefined}
@@ -258,22 +493,26 @@ function Work() {
               transition={{ duration: 0.3 }}
             >
               <div className="project-top">
-                <span>{project.number}</span>
-                <ArrowUpRight size={21} />
+                <span>CASE STUDY / {project.number}</span>
+                <span className="project-action">
+                  {project.action} <ArrowUpRight size={16} />
+                </span>
               </div>
-              <div className="project-visual" aria-hidden="true">
-                <div className="visual-window">
-                  <span />
-                  <span />
-                  <span />
-                  <strong>{project.number}</strong>
-                </div>
+              <div className="project-visual">
+                <ProjectVisual index={index} />
                 <div className="visual-glow" />
               </div>
               <div className="project-content">
                 <p className="project-impact">{project.impact}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                <ul className="project-proof">
+                  {project.proof.map((item) => (
+                    <li key={item}>
+                      <Check size={11} /> {item}
+                    </li>
+                  ))}
+                </ul>
                 <div className="tag-list">
                   {project.stack.map((technology) => (
                     <span key={technology}>{technology}</span>
@@ -286,12 +525,13 @@ function Work() {
       </div>
 
       <Reveal className="work-note">
-        <Sparkles size={18} />
         <p>
-          Project case studies are being polished. The final version will
-          explain the problem, decisions, and measurable impact behind each
-          build.
+          <strong>Proof over promises.</strong> Explore the code, inspect the
+          systems, and follow the decisions behind the work.
         </p>
+        <a href={profile.github} target="_blank" rel="noreferrer">
+          Explore GitHub <ArrowUpRight size={15} />
+        </a>
       </Reveal>
     </section>
   );
@@ -303,6 +543,10 @@ function Experience() {
       <SectionLabel number="02">Experience</SectionLabel>
       <div className="experience-layout">
         <Reveal>
+          <h2 className="experience-heading">
+            Learning in
+            <em> production.</em>
+          </h2>
           <p className="aside-copy">
             Internships and collaborations that shaped how I build, think, and
             work with people.
@@ -328,6 +572,11 @@ function Experience() {
                     {item.company} <span>{item.mode}</span>
                   </p>
                   <p className="timeline-detail">{item.detail}</p>
+                  <div className="timeline-highlights">
+                    {item.highlights.map((highlight) => (
+                      <span key={highlight}>{highlight}</span>
+                    ))}
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -552,10 +801,15 @@ export function Portfolio() {
 
   return (
     <>
+      <a className="skip-link" href="#work">
+        Skip to selected work
+      </a>
       <motion.div className="scroll-progress" style={{ scaleX }} />
+      <PointerGlow />
       <Navigation />
       <main>
         <Hero />
+        <SignalBand />
         <Work />
         <Experience />
         <About />

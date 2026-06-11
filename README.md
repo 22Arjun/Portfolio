@@ -47,6 +47,13 @@ GITHUB_TOKEN=github_pat_xxxxxxxxx
 The token is only used server-side to query GitHub's GraphQL API and is never
 sent to the browser.
 
+Set `NEXT_PUBLIC_SITE_URL` to the final Vercel/custom domain so social previews
+resolve to the deployed portfolio:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
 ## Deploy
 
 Import the repository into Vercel, configure the three environment variables,
