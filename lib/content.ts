@@ -3,9 +3,8 @@ export const profile = {
   firstName: "Arjun",
   initials: "AS",
   role: "Full Stack Software Engineer",
-  tagline: "Building Scalable Software & Intelligent Systems",
   intro:
-    "I build modern web applications, backend systems, and AI-powered solutions that solve real-world problems.",
+    "I build web applications, backend systems, and AI-powered features. I currently work remotely at Aalekh.ai and previously developed a multi-tenant trading platform at Praedico Global Research.",
   location: "Bengaluru, India",
   education: "B.Tech in Artificial Intelligence & Machine Learning",
   university: "Madhav Institute of Technology and Science · 2022–2026",
@@ -24,37 +23,34 @@ export const projects = [
     number: "01",
     title: "Multi-Tenant Trading Platform",
     description:
-      "A full-stack financial platform with dedicated Admin, Organization, and User portals, real-time paper trading, AI-powered market analysis, and payments.",
-    impact: "Production internship project",
+      "Built during my internship at Praedico Global Research: a financial platform with separate Admin, Organization, and User portals.",
+    impact: "Internship project",
     stack: ["Next.js", "MERN", "RBAC", "Razorpay", "AI"],
-    proof: ["3 role-based portals", "Paper trading engine", "AI market analysis"],
-    action: "View experience",
+    proof: ["Role-based access control", "Paper trading", "AI market analysis", "Razorpay payments"],
+    action: "Read experience",
     href: "#experience",
-    accent: "lime",
   },
   {
     number: "02",
     title: "TodoX",
     description:
-      "A full-stack task management application with a RESTful API, secure authentication, modular routing, and efficient CRUD workflows.",
-    impact: "Full-stack application",
+      "A task management application with a Node.js and Express REST API, secure authentication, modular routing, and CRUD workflows.",
+    impact: "Personal project",
     stack: ["Node.js", "Express", "REST API", "Authentication"],
-    proof: ["Secure authentication", "Modular REST API", "Complete CRUD flows"],
+    proof: ["Secure authentication", "Modular REST API", "CRUD operations"],
     action: "View repository",
     href: "https://github.com/22Arjun/TodoX",
-    accent: "violet",
   },
   {
     number: "03",
     title: "Razorpay UI Clone",
     description:
-      "A pixel-precise, fully responsive recreation of Razorpay's landing and checkout experience, including complex navigation and pricing layouts.",
-    impact: "Responsive UI engineering",
+      "A responsive recreation of Razorpay's landing page and checkout interface, built to practice complex layouts and mobile adaptation.",
+    impact: "Frontend project",
     stack: ["HTML", "Tailwind CSS", "Responsive Design"],
-    proof: ["Pixel-precise UI", "Complex navigation", "Mobile-first layouts"],
+    proof: ["Responsive layouts", "Navigation", "Pricing and checkout UI"],
     action: "View repository",
     href: "https://github.com/22Arjun/Razorpay",
-    accent: "orange",
   },
 ];
 
@@ -64,9 +60,8 @@ export const experience = [
     role: "Full-Stack Software Engineer",
     company: "Aalekh.ai",
     mode: "Remote",
-    detail:
-      "Currently contributing at Aalekh.ai while building practical experience across modern software and intelligent systems.",
-    highlights: ["Current role", "Modern software", "Intelligent systems"],
+    detail: "Current full-stack engineering role.",
+    highlights: [],
   },
   {
     period: "Jan 12, 2026 — May 11, 2026",
@@ -96,4 +91,18 @@ export const capabilities = [
     label: "Intelligent Systems",
     skills: ["Artificial Intelligence", "Machine Learning", "AI Features", "Market Analysis"],
   },
+];
+
+export const education = {
+  degree: "B.Tech in Artificial Intelligence & Machine Learning",
+  institution: "Madhav Institute of Technology and Science",
+  period: "2022 — 2026",
+  cgpa: "7.0 CGPA",
+};
+
+export const certifications = [
+  "Oracle Cloud Infrastructure 2025 Certified Foundations Associate",
+  "Oracle Data Platform 2025 Certified Foundations Associate",
+  "Big Data Computing — NPTEL",
+  "Edge Computing — NPTEL",
 ];

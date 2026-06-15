@@ -126,7 +126,7 @@ export function GithubActivity() {
           </span>
           <div>
             <strong>GitHub contributions</strong>
-            <span>Real public activity · Past year</span>
+            <span>Public activity · Past year</span>
           </div>
         </div>
         <a href={profile.github} target="_blank" rel="noreferrer">

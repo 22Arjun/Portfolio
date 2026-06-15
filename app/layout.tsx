@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ),
   title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
   description:
-    "Full Stack Software Engineer building scalable software and intelligent systems.",
+    "Full Stack Software Engineer in Bengaluru building web applications, backend systems, and AI-powered features.",
   keywords: [
     "Arjun Singh Bhadauriya",
     "Full Stack Software Engineer",
@@ -31,14 +31,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Arjun Singh Bhadauriya" }],
   openGraph: {
     title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
-    description: "Building scalable software and intelligent systems.",
+    description:
+      "Full Stack Software Engineer in Bengaluru building web applications, backend systems, and AI-powered features.",
     type: "profile",
     images: [{ url: "/arjun-singh-bhadauriya.jpg", alt: "Arjun Singh Bhadauriya" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Arjun Singh Bhadauriya — Full Stack Software Engineer",
-    description: "Building scalable software and intelligent systems.",
+    description:
+      "Full Stack Software Engineer in Bengaluru building web applications, backend systems, and AI-powered features.",
     images: ["/arjun-singh-bhadauriya.jpg"],
   },
   robots: { index: true, follow: true },
